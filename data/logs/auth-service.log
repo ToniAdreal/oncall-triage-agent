@@ -1,0 +1,7 @@
+2026-12-03T13:00:12Z auth-service INFO request route=/login status=200 latency_ms=120
+2026-12-03T13:02:01Z auth-service INFO deploy version=2.14.1 rollout complete
+2026-12-03T13:03:44Z auth-service ERROR request route=/login status=500 latency_ms=88 error=token_validation_failed
+2026-12-03T13:04:02Z auth-service ERROR request route=/refresh status=500 latency_ms=91 error=token_validation_failed
+2026-12-03T13:04:19Z auth-service ERROR request route=/login status=500 latency_ms=85 error=token_validation_failed
+2026-12-03T13:05:00Z auth-service INFO request route=/health status=200 latency_ms=12
+2026-12-03T13:05:11Z auth-service ERROR request route=/login status=500 latency_ms=90 error=token_validation_failed

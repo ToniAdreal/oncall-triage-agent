@@ -1,0 +1,5 @@
+2026-12-03T10:02:11Z cache-redis INFO background saving started
+2026-12-03T10:05:41Z cache-redis METRIC used_memory_bytes=6100000000 maxmemory_bytes=8000000000 evicted_keys=120
+2026-12-03T10:19:02Z cache-redis METRIC used_memory_bytes=7450000000 maxmemory_bytes=8000000000 evicted_keys=8930
+2026-12-03T10:24:37Z cache-redis WARN maxmemory policy allkeys-lru evicting keys under memory pressure
+2026-12-03T10:25:10Z cache-redis METRIC used_memory_bytes=7820000000 maxmemory_bytes=8000000000 evicted_keys=21457

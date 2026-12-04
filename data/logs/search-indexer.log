@@ -1,0 +1,4 @@
+2026-12-03T16:00:00Z search-indexer METRIC index_age_minutes=3 backlog_depth=120
+2026-12-03T16:20:00Z search-indexer METRIC index_age_minutes=24 backlog_depth=2600
+2026-12-03T16:40:00Z search-indexer METRIC index_age_minutes=47 backlog_depth=5400
+2026-12-03T16:40:12Z search-indexer ERROR worker heartbeat lost worker_id=idx-3

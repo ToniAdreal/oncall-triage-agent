@@ -1,0 +1,6 @@
+2026-12-03T11:01:05Z payments-api INFO request route=/charge status=200 own_ms=42 upstream_ms=180
+2026-12-03T11:03:44Z payments-api INFO request route=/charge status=200 own_ms=51 upstream_ms=2400
+2026-12-03T11:04:12Z payments-api ERROR request route=/charge status=504 own_ms=48 upstream_ms=5000 error=upstream_timeout
+2026-12-03T11:04:31Z payments-api ERROR request route=/refund status=504 own_ms=39 upstream_ms=5000 error=upstream_timeout
+2026-12-03T11:05:02Z payments-api INFO request route=/balance status=200 own_ms=22 upstream_ms=95
+2026-12-03T11:05:20Z payments-api ERROR request route=/charge status=504 own_ms=44 upstream_ms=5000 error=upstream_timeout

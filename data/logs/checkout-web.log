@@ -1,0 +1,4 @@
+2026-12-03T14:00:00Z checkout-web METRIC disk_used_pct=71 requests_total=12000 requests_error=24
+2026-12-03T14:30:00Z checkout-web METRIC disk_used_pct=84 requests_total=12500 requests_error=31
+2026-12-03T15:00:00Z checkout-web METRIC disk_used_pct=93 requests_total=13100 requests_error=40
+2026-12-03T15:00:41Z checkout-web WARN log directory /var/log/app size_gb=38 rotation overdue

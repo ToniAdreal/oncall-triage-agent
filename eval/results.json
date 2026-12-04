@@ -1,0 +1,191 @@
+{
+  "dataset": "14 bundled historical incidents (data/incidents.json, fictional sample data)",
+  "baseline_text_only": {
+    "top1_accuracy": 1.0,
+    "top1_correct": 14,
+    "incidents": 14,
+    "mrr": 1.0,
+    "mean_top1_margin": 0.2312,
+    "per_incident": [
+      {
+        "incident": "inc-001",
+        "expected": "rb-001",
+        "rank": 1,
+        "top1": "rb-001"
+      },
+      {
+        "incident": "inc-002",
+        "expected": "rb-002",
+        "rank": 1,
+        "top1": "rb-002"
+      },
+      {
+        "incident": "inc-003",
+        "expected": "rb-003",
+        "rank": 1,
+        "top1": "rb-003"
+      },
+      {
+        "incident": "inc-004",
+        "expected": "rb-004",
+        "rank": 1,
+        "top1": "rb-004"
+      },
+      {
+        "incident": "inc-005",
+        "expected": "rb-005",
+        "rank": 1,
+        "top1": "rb-005"
+      },
+      {
+        "incident": "inc-006",
+        "expected": "rb-006",
+        "rank": 1,
+        "top1": "rb-006"
+      },
+      {
+        "incident": "inc-007",
+        "expected": "rb-007",
+        "rank": 1,
+        "top1": "rb-007"
+      },
+      {
+        "incident": "inc-008",
+        "expected": "rb-008",
+        "rank": 1,
+        "top1": "rb-008"
+      },
+      {
+        "incident": "inc-009",
+        "expected": "rb-003",
+        "rank": 1,
+        "top1": "rb-003"
+      },
+      {
+        "incident": "inc-010",
+        "expected": "rb-001",
+        "rank": 1,
+        "top1": "rb-001"
+      },
+      {
+        "incident": "inc-011",
+        "expected": "rb-008",
+        "rank": 1,
+        "top1": "rb-008"
+      },
+      {
+        "incident": "inc-012",
+        "expected": "rb-004",
+        "rank": 1,
+        "top1": "rb-004"
+      },
+      {
+        "incident": "inc-013",
+        "expected": "rb-005",
+        "rank": 1,
+        "top1": "rb-005"
+      },
+      {
+        "incident": "inc-014",
+        "expected": "rb-006",
+        "rank": 1,
+        "top1": "rb-006"
+      }
+    ],
+    "mean_agent_run_seconds": 0.0044
+  },
+  "reranked_with_service_space": {
+    "top1_accuracy": 1.0,
+    "top1_correct": 14,
+    "incidents": 14,
+    "mrr": 1.0,
+    "mean_top1_margin": 0.3968,
+    "per_incident": [
+      {
+        "incident": "inc-001",
+        "expected": "rb-001",
+        "rank": 1,
+        "top1": "rb-001"
+      },
+      {
+        "incident": "inc-002",
+        "expected": "rb-002",
+        "rank": 1,
+        "top1": "rb-002"
+      },
+      {
+        "incident": "inc-003",
+        "expected": "rb-003",
+        "rank": 1,
+        "top1": "rb-003"
+      },
+      {
+        "incident": "inc-004",
+        "expected": "rb-004",
+        "rank": 1,
+        "top1": "rb-004"
+      },
+      {
+        "incident": "inc-005",
+        "expected": "rb-005",
+        "rank": 1,
+        "top1": "rb-005"
+      },
+      {
+        "incident": "inc-006",
+        "expected": "rb-006",
+        "rank": 1,
+        "top1": "rb-006"
+      },
+      {
+        "incident": "inc-007",
+        "expected": "rb-007",
+        "rank": 1,
+        "top1": "rb-007"
+      },
+      {
+        "incident": "inc-008",
+        "expected": "rb-008",
+        "rank": 1,
+        "top1": "rb-008"
+      },
+      {
+        "incident": "inc-009",
+        "expected": "rb-003",
+        "rank": 1,
+        "top1": "rb-003"
+      },
+      {
+        "incident": "inc-010",
+        "expected": "rb-001",
+        "rank": 1,
+        "top1": "rb-001"
+      },
+      {
+        "incident": "inc-011",
+        "expected": "rb-008",
+        "rank": 1,
+        "top1": "rb-008"
+      },
+      {
+        "incident": "inc-012",
+        "expected": "rb-004",
+        "rank": 1,
+        "top1": "rb-004"
+      },
+      {
+        "incident": "inc-013",
+        "expected": "rb-005",
+        "rank": 1,
+        "top1": "rb-005"
+      },
+      {
+        "incident": "inc-014",
+        "expected": "rb-006",
+        "rank": 1,
+        "top1": "rb-006"
+      }
+    ],
+    "mean_agent_run_seconds": 0.0041
+  }
+}

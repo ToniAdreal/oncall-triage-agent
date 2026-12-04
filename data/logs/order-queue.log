@@ -1,0 +1,4 @@
+2026-12-03T12:00:00Z order-queue METRIC backlog_depth=420 consumer_count=4 consumer_errors=0
+2026-12-03T12:10:00Z order-queue METRIC backlog_depth=3900 consumer_count=4 consumer_errors=3
+2026-12-03T12:20:00Z order-queue METRIC backlog_depth=9100 consumer_count=4 consumer_errors=11
+2026-12-03T12:20:31Z order-queue ERROR consumer crash loop message_id=ord_88112 error=deserialize_failed

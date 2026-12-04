@@ -1,0 +1,9 @@
+2026-12-03T09:12:01Z inventory-db INFO checkpoint complete wrote 812 buffers
+2026-12-03T09:14:22Z inventory-db METRIC pool_active=31 pool_max=50 pool_waiting=0
+2026-12-03T09:15:03Z inventory-db METRIC replica_lag_seconds=2
+2026-12-03T09:31:44Z inventory-db WARN long_query duration_ms=48210 query="SELECT * FROM orders WHERE status = 'pending'" state=active
+2026-12-03T09:33:10Z inventory-db METRIC pool_active=47 pool_max=50 pool_waiting=6
+2026-12-03T09:34:51Z inventory-db ERROR remaining connection slots are reserved for non-replication superuser connections
+2026-12-03T09:35:02Z inventory-db METRIC pool_active=50 pool_max=50 pool_waiting=23
+2026-12-03T09:35:19Z inventory-db WARN long_query duration_ms=91300 query="SELECT * FROM orders WHERE status = 'pending'" state=active
+2026-12-03T09:36:00Z inventory-db METRIC replica_lag_seconds=4
