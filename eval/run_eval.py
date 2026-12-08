@@ -28,10 +28,12 @@ sys.path.insert(0, str(REPO_ROOT))
 from triage_agent.agent import TriageAgent  # noqa: E402
 from triage_agent.corpus import load_incidents, load_runbooks  # noqa: E402
 from triage_agent.models import Alert  # noqa: E402
-from triage_agent.retrieval import RunbookRetriever, SeverityClassifier  # noqa: E402
+from triage_agent.backends import make_classifier, make_retriever  # noqa: E402
 
 DATA_DIR = REPO_ROOT / "data"
-RESULTS_PATH = REPO_ROOT / "eval" / "results.json"
+from triage_agent.backends import backend_name  # noqa: E402
+
+RESULTS_PATH = REPO_ROOT / "eval" / ("results_sie.json" if backend_name() == "sie" else "results.json")
 
 
 def evaluate(retriever, incidents, rerank: bool) -> dict:
@@ -105,8 +107,8 @@ def measure_agent_time(agent: TriageAgent, incidents) -> float:
 def main() -> int:
     runbooks = load_runbooks(DATA_DIR / "runbooks")
     incidents = load_incidents(DATA_DIR / "incidents.json")
-    retriever = RunbookRetriever(runbooks)
-    classifier = SeverityClassifier()
+    retriever = make_retriever(runbooks)
+    classifier = make_classifier()
 
     baseline = evaluate(retriever, incidents, rerank=False)
     reranked = evaluate(retriever, incidents, rerank=True)
