@@ -12,6 +12,7 @@ license = { text = "MIT" }
 dependencies = ["superlinked>=37"]
 
 [project.optional-dependencies]
+sie = ["sie-sdk"]
 dev = ["pytest>=8"]
 
 [tool.pytest.ini_options]
