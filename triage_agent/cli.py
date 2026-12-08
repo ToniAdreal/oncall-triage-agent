@@ -20,7 +20,7 @@ from .agent import TriageAgent
 from .corpus import load_runbooks
 from .llm import gemini_summary
 from .models import Alert
-from .retrieval import RunbookRetriever, SeverityClassifier
+from .backends import make_classifier, make_retriever
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_DIR = REPO_ROOT / "data"
@@ -28,8 +28,8 @@ DEFAULT_DATA_DIR = REPO_ROOT / "data"
 
 def build_agent(data_dir: Path) -> TriageAgent:
     runbooks = load_runbooks(data_dir / "runbooks")
-    retriever = RunbookRetriever(runbooks)
-    classifier = SeverityClassifier()
+    retriever = make_retriever(runbooks)
+    classifier = make_classifier()
     agent = TriageAgent(retriever, classifier, data_dir)
     agent.register_runbooks(runbooks)
     return agent
