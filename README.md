@@ -35,26 +35,41 @@ One real task, end to end:
    action survives), or hold for human input when the match is too weak
    to act on. The agent says, in words, when it is unsure.
 
-## How Superlinked is used (honest version)
+## How Superlinked SIE is used
 
-See [SIE_NOTES.md](SIE_NOTES.md) for the full investigation. Summary:
+The agent calls the **Superlinked Inference Engine (SIE)** through the
+official `sie-sdk` (`SIEClient`), implemented in
+`triage_agent/sie_backend.py`:
 
-- The hosted **Superlinked Inference Engine (SIE)** has no publicly
-  installable Python SDK (checked PyPI on 2026-12-04), so this project is
-  built on the open-source **superlinked framework** (v37), run locally
-  and in-memory:
-  - `TextSimilaritySpace` over runbook text (sentence-transformers
-    embeddings) for retrieval;
-  - `CategoricalSimilaritySpace` over the runbook's service, combined with
-    the text space through weighted query parameters - this weighted
-    combination is the reranking step, and the eval below measures its
-    effect;
-  - a second index of severity exemplars used as a nearest-neighbour
-    classifier.
-- SIE capabilities exercised through the framework: embeddings, retrieval,
-  reranking (multi-space weighted query), and classification.
-  Guardrails, the planner, and the checks are this project's own code -
-  they are not Superlinked features and are not claimed to be.
+- **Embeddings** - `client.encode()` with `all-MiniLM-L6-v2` embeds the
+  runbooks, the severity exemplars and each incoming alert.
+- **Reranking** - `client.score()` with the cross-encoder
+  `cross-encoder/ms-marco-MiniLM-L-6-v2` re-scores the top embedding
+  candidates against the alert text; the final score blends embedding
+  similarity, the SIE reranker score and a service match bonus.
+- **Classification** - the alert is matched to the nearest severity
+  exemplar using SIE embeddings.
+
+Guardrails, the planner and the read-only checks are this project's own
+code, not SIE features.
+
+Run it against a local SIE server (Python 3.12):
+
+```bash
+pip install "sie-server[local]" sie-sdk
+sie-server serve --port 8080 &          # CPU is fine
+export SIE_URL=http://localhost:8080    # or SIE_API_KEY for hosted SIE
+export TRIAGE_BACKEND=sie
+python -m triage_agent run --alert examples/alert_db_latency.json
+```
+
+`TRIAGE_BACKEND=framework` (the default when no `SIE_URL`/`SIE_API_KEY` is
+set) runs the earlier version built on the open-source `superlinked`
+framework instead. The 16 tests pass on the SIE backend (verified
+2026-12-07 against a local `sie-server` on CPU), and `eval/results_sie.json`
+holds the eval run on SIE (14/14 top-1, mean margin 0.231 text only vs
+0.770 reranked). The tables below are from the framework backend. See
+[SIE_NOTES.md](SIE_NOTES.md) for history.
 
 ## Quick start
 
