@@ -10,7 +10,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from triage_agent.agent import TriageAgent  # noqa: E402
 from triage_agent.corpus import load_incidents, load_runbooks  # noqa: E402
 from triage_agent.models import Alert  # noqa: E402
-from triage_agent.retrieval import RunbookRetriever, SeverityClassifier  # noqa: E402
+from triage_agent.backends import make_classifier, make_retriever  # noqa: E402
 
 DATA_DIR = REPO_ROOT / "data"
 EXAMPLES_DIR = REPO_ROOT / "examples"
@@ -23,12 +23,12 @@ def runbooks():
 
 @pytest.fixture(scope="session")
 def retriever(runbooks):
-    return RunbookRetriever(runbooks)
+    return make_retriever(runbooks)
 
 
 @pytest.fixture(scope="session")
 def classifier():
-    return SeverityClassifier()
+    return make_classifier()
 
 
 @pytest.fixture(scope="session")
