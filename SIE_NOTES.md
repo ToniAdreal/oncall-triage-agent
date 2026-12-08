@@ -1,3 +1,16 @@
+# Update 2026-12-07: SIE is now used directly
+
+The first version of this project (below) ran on the open-source
+`superlinked` framework because no SIE SDK could be found on 2026-12-04.
+That finding was wrong or out of date: `sie-sdk` and `sie-server` are on
+PyPI (Python 3.12) and `sie-server serve` runs locally on CPU. The agent
+now calls SIE for embeddings (`encode`) and reranking (`score`) through
+`triage_agent/sie_backend.py`, selected with `TRIAGE_BACKEND=sie`. The
+framework backend is kept as a fallback. Everything below describes the
+earlier framework-only version.
+
+---
+
 # SIE reality check (performed 2026-12-04, before building)
 
 ## What was checked
